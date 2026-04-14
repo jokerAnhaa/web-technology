@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Adw</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha2/dist/css/bootstrap.min.css"
+        crossorigin="anonymous"
+        integrity="sha384-aFq/bzH65dt+w6FI2ooMVUpc+21e0SRygnTpmBvdBgSdnuTN7QbdgL+OapgHtvPp">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="header">
+        <div class="col-md-4">
+            <h1>Онлайн номын худалдаа</h1>
+        </div>
+        <div class="pull-right">
+            <ul>
+                <li class="dropdown" id="book">
+                    <h3>Ном &#x25BE;</h3>
+                    <ul class="dropdown-menu" id="bookMenu">
+                        <li>Байгалийн ухаан</li>
+                        <li>Уран зохиол</li>
+                        <li>Хууль эрхзүй</li>
+                    </ul>
+                </li>
+                <li class="dropdown" id="account">
+                    <h3>Данс &#x25BE;</h3>
+                    <ul class="dropdown-menu" id="accountMenu">
+                        <li>Данс шалгах</li>
+                        <li>Захиалгын статус</li>
+                        <li>Нэвтрэх</li>
+                    </ul>
+                </li>
+                <li class="dropdown" id="help">
+                    <h3>Тусламж &#x25BE;</h3>
+                    <ul class="dropdown-menu" id="helpMenu">
+                        <li>Түгээмэл асуулт</li>
+                        <li>Буцаалтын бодлого</li>
+                        <li>Хүргэлт</li>
+                    </ul>
+                </li>
+            </ul>
+        </div>
+        <div class="cart"><i class="fa-solid fa-cart-shopping"></i><p id="count">0</p></div>
+    </div>
+
+    <div class="container">
+        <div id="root"></div>
+        <div class="sidebar">
+            <div class="head"><p>Миний сагс</p></div>
+            <div id="cartItem">Сагс хоосон байна</div>
+            <div class="foot">
+                <h3>Нийт</h3>
+                <h2 id="total">₮ 0.00</h2>
+            </div>
+            <div class="cart-actions">
+                <button class="clear-cart-btn" onclick="clearCart()">Сагс хоослох</button>
+                <button class="pay-btn" onclick="payCart()">Төлбөр төлөх</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="bookModal" class="modal-overlay" onclick="closeModal(event)">
+        <div class="modal-content">
+            <span class="modal-close" onclick="closeBookModal()">&times;</span>
+            <div class="modal-body">
+                <div class="modal-img-box">
+                    <img id="modalImage" src="" alt="">
+                </div>
+                <div class="modal-info">
+                    <h2 id="modalTitle"></h2>
+                    <h3 id="modalPrice"></h3>
+                    <p id="modalDesc"></p>
+                    <button id="modalAddBtn" onclick="">Сагсанд нэмэх</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="paymentModal" class="modal-overlay" onclick="closePaymentModal(event)">
+        <div class="payment-content">
+            <div class="payment-icon">
+                <i class="fa-solid fa-circle-check"></i>
+            </div>
+            <h2>Амжилттай төлөгдлөө!</h2>
+            <p id="paymentTotal"></p>
+            <button class="payment-ok-btn" onclick="closePaymentModalBtn()">OK</button>
+        </div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.6.4/jquery.min.js"
+        integrity="sha512-pumBsjNRGGqkPzKHndZMaAG+bir374sORyzM3uulLV14lN5LyykqNk8eEeUlUkB3U0M4FApyaHraT65ihJhDpQ=="
+        crossorigin="anonymous"
+        referrerpolicy="no-referrer"></script>
+    <script src="lab8.js"></script>
+</body>
+</html>
